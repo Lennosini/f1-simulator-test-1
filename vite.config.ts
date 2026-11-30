@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// This repository is published as a GitHub Pages project site.
+// GitHub Pages hosts this repository under /f1-simulator-test-1/.
 export default defineConfig({
-  base: process.env.GITHUB_ACTIONS ? '/f1-simulator-test-1/' : '/',
+  base: '/f1-simulator-test-1/',
   plugins: [react()],
 });
