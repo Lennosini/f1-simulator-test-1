@@ -11,9 +11,24 @@ export default function App(){
  const selected=useMemo(()=>simulate(circuit,plan,weather,sc,55,scLap),[circuit,plan,weather,sc,scLap]);
  const reset=()=>{setPlan(defaultPlan(n));setSc(false);setScLap(Math.round(n*.55));setRun(false)};
  const updateCompound=(idx:number,value:Compound)=>setPlan(p=>p.map((s,i)=>i===idx?{...s,compound:value}:s));
- const updatePit=(idx:number,value:number)=>setPlan(p=>p.map((s,i)=>i===idx?{...s,pitLap:value}:s));
+ const updatePit=(idx:number,value:number)=>setPlan(p=>p.map((s,i)=>{
+  if(i!==idx||s.pitLap===null)return s;
+  const previousLap=i>0?(p[i-1].pitLap||3)+3:3;
+  const nextLap=i<p.length-1?(p[i+1].pitLap||n-3)-3:n-3;
+  const clamped=Math.max(previousLap,Math.min(n-3,nextLap,value));
+  return {...s,pitLap:clamped};
+ }));
  const addStint=()=>{if(plan.length>=4)return;const newLap=Math.max(5,Math.min(n-5,Math.round(n*(plan.length/(plan.length+1)))));setPlan(p=>[...p.slice(0,-1),{compound:'SOFT',pitLap:newLap},p[p.length-1]])};
- const removeStint=(idx:number)=>{if(plan.length<=2)return;setPlan(p=>{const next=p.filter((_,i)=>i!==idx);next[next.length-1]={...next[next.length-1],pitLap:null};if(next.length>1)next[next.length-2]={...next[next.length-2],pitLap:Math.max(5,Math.min(n-5,Math.round(n*.58)))};return next})};
+ const removeStint=(idx:number)=>{if(plan.length<=2||idx===0||idx>=plan.length-1)return;setPlan(p=>{
+  if(idx<=0||idx>=p.length-1)return p;
+  const removedPitLap=p[idx].pitLap;
+  const next=p.filter((_,i)=>i!==idx);
+  next[next.length-1]={...next[next.length-1],pitLap:null};
+  if(idx>0&&idx<p.length-1&&removedPitLap!==null){
+   next[idx-1]={...next[idx-1],pitLap:removedPitLap};
+  }
+  return next;
+ })};
  const applyBest=()=>{setPlan(best.plan.map(p=>({...p})));setRun(true)};
  const allTimes=[...selected.laps.map(x=>x.time),...best.laps.map(x=>x.time)];const minTime=Math.min(...allTimes)-.3,maxTime=Math.max(...allTimes)+.3;
  const chartPoints=(laps:{time:number}[])=>laps.map((r,i)=>`${i/(laps.length-1)*750},${Math.max(0,Math.min(190,(r.time-minTime)/(maxTime-minTime)*190))}`).join(' ');
