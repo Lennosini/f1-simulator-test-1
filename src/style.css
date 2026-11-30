@@ -24,3 +24,44 @@ footer{padding:19px 2px;color:#77747f;font:9px 'DM Mono';letter-spacing:.4px}
 @media(min-width:1450px){.grid{grid-template-columns:1.08fr .92fr}.panel{padding:22px}.chart svg{height:210px}}
 @media(max-width:980px){.sidebar{width:190px}.grid{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}.run{margin-left:0}.chart svg{height:170px}}
 @media(max-width:680px){.shell{display:block}.sidebar{width:auto;height:auto;position:relative;padding:13px 15px;border-right:0;border-bottom:1px solid #29272e}.brand{margin:0 0 12px}.sidebar .side-label,.sidebar .nav,.side-bottom{display:none}main{padding:18px 13px}.toolbar{align-items:stretch}.selectbox{flex:1;min-width:130px}.selectbox select{width:100%;min-width:0}.toggle{min-width:80px}.run{width:100%;justify-content:center}.panel{padding:14px}.panel-head{gap:8px}.chart svg{height:150px}.recommend-grid strong{font-size:15px}.top-right .status{font-size:8px;padding:7px}.top-right{gap:7px}}
+
+/* Functional dashboard pages */
+.sidebar .nav{width:100%;border:0;background:transparent;text-align:left;font:inherit;cursor:pointer}
+.sidebar .nav.active{background:#242229;color:#fff}
+.page-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:17px}
+.panel.wide{min-width:0}
+.analysis-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0}
+.analysis-kpis>div{background:#222128;border:1px solid #34313a;border-radius:8px;padding:13px}
+.analysis-kpis small{display:block;color:#898691;font-size:8px;letter-spacing:1px;margin-bottom:8px}
+.analysis-kpis strong{font:17px 'DM Mono';white-space:nowrap}
+.analysis-chart{height:235px;margin-top:18px}
+.analysis-chart .chart-main{min-width:0}
+.insight-list{list-style:none;padding:0;margin:20px 0;display:grid;gap:15px;color:#c5c2cb;font-size:11px}
+.insight-list li{display:flex;align-items:flex-start;gap:9px}
+.insight-list svg{width:15px;height:15px;color:#68c995;flex-shrink:0}
+.live-panel{min-height:320px}
+.live-lap{display:flex;align-items:baseline;gap:10px;margin:30px 0 20px}
+.live-lap>strong{font:clamp(70px,12vw,112px) 'DM Mono';letter-spacing:-7px;line-height:1}
+.live-lap>span{font:20px 'DM Mono';color:#85818c}
+.live-lap small{display:block;font:9px Manrope;letter-spacing:1.5px;margin-top:5px}
+.progress-track{height:9px;border-radius:10px;background:#302e36;overflow:hidden}
+.progress-track i{height:100%;display:block;background:linear-gradient(90deg,#e84c3d,#f2a04b);border-radius:10px;transition:width .25s}
+.live-controls{display:flex;gap:10px;margin-top:23px}
+.live-controls .ghost{margin-top:0}
+.muted-note{font-size:10px;line-height:1.7;color:#898691;margin:15px 0}
+.status-list{display:grid;margin:18px 0}
+.status-list>div{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #302e36;font-size:11px}
+.status-list span{color:#898691}.status-list b{font-weight:650;text-align:right}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0}
+.settings-grid label{display:grid;gap:8px;color:#aaa7b1;font-size:10px}
+.settings-grid select,.settings-grid input{width:100%;background:#242229;color:#f1f0f3;border:1px solid #3b3941;border-radius:7px;padding:11px;font:12px Manrope}
+.setting-note{display:flex;gap:10px;align-items:center;color:#aaa7b1;font-size:10px;padding:13px;background:#222128;border-radius:8px;margin:15px 0 20px}
+.setting-note svg{color:#70a8f4;flex-shrink:0}
+.champion-banner{display:flex;align-items:center;gap:13px;background:linear-gradient(110deg,#29232a,#211f26);border:1px solid #3b343b;border-radius:9px;padding:16px;margin:20px 0}
+.champion-banner>svg{color:#ef9c5d}
+.champion-banner div{display:grid;gap:5px;flex:1}
+.champion-banner small{font-size:8px;letter-spacing:1px;color:#898691}
+.champion-banner strong{font-size:13px}
+.champion-banner>b{font:14px 'DM Mono'}
+@media(max-width:900px){.page-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.sidebar{display:block}.sidebar .brand{margin:0 0 12px}.sidebar .side-label{display:none}.sidebar .nav{display:inline-flex;width:auto;height:34px;padding:0 10px;margin:0 5px 0 0;font-size:10px;white-space:nowrap}.sidebar .nav svg{width:14px;height:14px}.sidebar .side-bottom{display:none}.sidebar{overflow-x:auto;white-space:nowrap}.analysis-kpis{grid-template-columns:1fr 1fr}.settings-grid{grid-template-columns:1fr}.champion-banner{gap:8px;padding:12px}.live-lap>strong{font-size:76px}}
